@@ -22,6 +22,10 @@ class ShiftType(models.Model):
     is_work = models.BooleanField(
         "勤務日", default=True, help_text="休み以外の勤務日かどうか"
     )
+    color = models.CharField(
+        "色", max_length=7, default="#79aec8", 
+        help_text="シフト表での表示色（例: #79aec8）"
+    )
 
     def __str__(self):
         return self.name
