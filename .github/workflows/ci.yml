@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.15"
+          check-latest: true
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: flake8 shift/ shift_table/
       - run: black --check shift/ shift_table/
@@ -24,6 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.15"
+          check-latest: true
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: pytest shift/test_files/ --cov=shift --cov=shift_table --cov-report=term-missing
         env:
