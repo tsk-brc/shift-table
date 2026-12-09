@@ -1,4 +1,4 @@
-Django>=4.2
+Django>=6.1,<7.0
 psycopg2-binary
 jpholiday
 pytest>=7.0.0
