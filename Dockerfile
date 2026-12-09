@@ -1,3 +1,4 @@
+# バージョンを変えるときは、pyenvとsetup-pythonが読むバージョン指定も合わせて変える
 FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1

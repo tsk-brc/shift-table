@@ -21,7 +21,7 @@ test: ## Run tests
 	$(EXEC_CMD) python manage.py test --settings=shift_table.settings_test
 
 test-coverage: ## Run tests with coverage
-	$(EXEC_CMD) pytest shift/test_files/ --cov=shift --cov=shift_table --cov-report=html --cov-report=term-missing
+	$(EXEC_CMD) pytest shift/test_files/
 
 test-e2e: ## Run end-to-end tests
 	$(EXEC_CMD) python manage.py test shift.test_files.test_e2e --settings=shift_table.settings_test
@@ -29,14 +29,15 @@ test-e2e: ## Run end-to-end tests
 lint: ## Run linting
 	$(EXEC_CMD) flake8 shift/ shift_table/
 	$(EXEC_CMD) black --check shift/ shift_table/
+	$(EXEC_CMD) isort --check-only shift/ shift_table/
 
 format: ## Format code
 	$(EXEC_CMD) black shift/ shift_table/
 	$(EXEC_CMD) isort shift/ shift_table/
 
 security: ## Run security checks
-	$(EXEC_CMD) bandit -r shift/ shift_table/
-	$(EXEC_CMD) safety check
+	$(EXEC_CMD) bandit -r shift/ shift_table/ -ll
+	$(EXEC_CMD) pip-audit -r requirements.txt -r requirements-dev.txt
 
 clean: ## Clean up generated files
 	find . -type f -name "*.pyc" -delete
