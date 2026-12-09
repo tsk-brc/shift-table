@@ -2,19 +2,21 @@
 Factories for creating test data.
 """
 
+import random
+from datetime import date, timedelta
+
 import factory
 from django.contrib.auth.models import User
+
 from .models import (
-    Employee,
-    ShiftType,
     CompanyHoliday,
+    Employee,
     LaborLawSettings,
-    Shift,
     Role,
+    Shift,
+    ShiftType,
     ShiftTypeRoleMinWorker,
 )
-from datetime import date, timedelta
-import random
 
 
 class UserFactory(factory.django.DjangoModelFactory):

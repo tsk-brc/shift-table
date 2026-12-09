@@ -3,10 +3,10 @@ Tests for models.
 """
 
 import os
-import django
-import pytest
 from datetime import date
 
+import django
+import pytest
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
@@ -14,7 +14,6 @@ from django.test import TestCase
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "shift_table.settings_test")
 django.setup()
 
-from ..models import Employee, ShiftType, CompanyHoliday, LaborLawSettings, Shift, Role
 from ..factories import (
     CompanyHolidayFactory,
     EmployeeFactory,
@@ -26,6 +25,7 @@ from ..factories import (
     ShiftTypeRoleMinWorkerFactory,
     WorkShiftTypeFactory,
 )
+from ..models import CompanyHoliday, Employee, LaborLawSettings, Role, Shift, ShiftType
 
 
 class EmployeeModelTest(TestCase):

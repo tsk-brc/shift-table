@@ -1,8 +1,7 @@
 import re
 from datetime import timedelta
 
-from django.contrib import admin
-from django.contrib import messages
+from django.contrib import admin, messages
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
 from django.utils.html import format_html

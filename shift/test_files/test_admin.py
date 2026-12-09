@@ -3,6 +3,7 @@ Tests for admin functionality.
 """
 
 import os
+
 import django
 from django.contrib.admin.sites import site
 from django.test import Client, TestCase

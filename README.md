@@ -25,7 +25,7 @@ Django ベースの従業員シフト管理システム。月間シフト表の�
 - **Database**: PostgreSQL
 - **Frontend**: HTML, CSS, JavaScript, Bootstrap
 - **Testing**: pytest, Selenium (E2E)
-- **CI/CD**: CircleCI
+- **CI/CD**: GitHub Actions
 - **Container**: Docker
 
 ## セットアップ
@@ -112,22 +112,19 @@ make all
 
 ### テストカバレッジ
 
-テストカバレッジは100%を目標としています。
+行と分岐を合わせたカバレッジが90%を下回ると、テストが失敗します。PRには、CIがカバレッジをコメントします。
 
 ```bash
-# カバレッジレポートを生成
-pytest --cov=shift --cov=shift_table --cov-report=html
+# カバレッジレポートをhtmlcov/に生成
+pytest shift/test_files/
 ```
 
 ## CI/CD
 
-CircleCIを使用して以下のワークフローを実行しています：
+GitHub Actionsで、PRとdevelopへのpushごとに以下を実行しています：
 
-1. **Lint**: コードの品質チェック
-2. **Test**: ユニットテストとカバレッジ
-3. **Security**: セキュリティチェック
-4. **E2E**: エンドツーエンドテスト
-5. **Build**: Dockerイメージのビルド
+1. **Lint**: flake8・black・isortによるコードの品質チェックと、bandit・pip-auditによるセキュリティチェック
+2. **Test**: pytestによるテストとカバレッジの計測（PRにはカバレッジをコメント）
 
 ## 使用方法
 
@@ -227,7 +224,7 @@ shift-table/
 ├── Dockerfile              # Dockerイメージ
 ├── pytest.ini             # pytest設定
 ├── Makefile               # 開発コマンド
-└── .circleci/             # CI/CD設定
+└── .github/               # CI/CD設定（GitHub Actions）・テンプレート
 ```
 
 ## データモデル
@@ -293,7 +290,7 @@ shift-table/
 ### テスト
 
 - 新機能には必ずテストを追加
-- カバレッジ100%を維持
+- カバレッジ（行と分岐を合わせた値）を90%以上に保つ
 - ユニットテスト、統合テスト、E2Eテストを適切に使い分け
 
 ### コミットメッセージ

@@ -1,6 +1,8 @@
-from django import forms
-from .models import Shift
 from datetime import date
+
+from django import forms
+
+from .models import Shift
 
 COLOR_CHOICES = [
     ("#dc3545", "赤"),
