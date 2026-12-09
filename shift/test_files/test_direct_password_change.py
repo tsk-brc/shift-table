@@ -1,12 +1,13 @@
 import os
+
 import django
 
 # Django設定を読み込み
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "shift_table.settings")
 django.setup()
 
-from django.test import Client, TestCase
 from django.contrib.auth.models import User
+from django.test import Client, TestCase
 from django.urls import reverse
 
 
