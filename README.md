@@ -21,7 +21,7 @@ Django ベースの従業員シフト管理システム。月間シフト表の�
 
 ## 技術スタック
 
-- **Backend**: Django 4.2+
+- **Backend**: Django 6.1+
 - **Database**: PostgreSQL
 - **Frontend**: HTML, CSS, JavaScript, Bootstrap
 - **Testing**: pytest, Selenium (E2E)
@@ -32,7 +32,7 @@ Django ベースの従業員シフト管理システム。月間シフト表の�
 
 ### 前提条件
 
-- Python 3.11+
+- Python 3.15+
 - Docker & Docker Compose
 - PostgreSQL
 
