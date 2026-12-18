@@ -92,6 +92,39 @@ docker-compose exec web python manage.py migrate
 docker-compose exec web python manage.py createsuperuser
 ```
 
+## 依存パッケージ
+
+`requirements.txt`と`requirements-dev.txt`は、pip-toolsで`requirements.in`（本番用）と`requirements-dev.in`（開発・テスト用）から生成しています。`.txt`は直接編集せず、`.in`を編集してから生成し直してください。
+
+- 開発用は本番用を制約として読むので、本番用から先に生成します
+- 生成したPythonのバージョンがファイルの先頭に入るため、Python 3.15で生成します。Dockerを使う場合は、各コマンドの前に`docker compose exec web`を付けます
+- オプションは、各`.txt`の先頭に書かれたコマンドと揃えます
+
+### パッケージを追加する
+
+`requirements.in`か`requirements-dev.in`にパッケージを書いてから、生成してインストールします。
+
+```bash
+pip-compile --allow-unsafe --strip-extras requirements.in
+pip-compile --allow-unsafe --strip-extras requirements-dev.in
+pip install -r requirements.txt -r requirements-dev.txt
+```
+
+### パッケージを更新する
+
+```bash
+# 本番用の特定のパッケージを更新する（共通のパッケージを揃えるため、開発用も生成し直す）
+pip-compile --allow-unsafe --strip-extras --upgrade-package django requirements.in
+pip-compile --allow-unsafe --strip-extras requirements-dev.in
+
+# 開発用の特定のパッケージを更新する
+pip-compile --allow-unsafe --strip-extras --upgrade-package pytest requirements-dev.in
+
+# すべて更新する
+pip-compile --allow-unsafe --strip-extras --upgrade requirements.in
+pip-compile --allow-unsafe --strip-extras --upgrade requirements-dev.in
+```
+
 ## テスト
 
 ### テストの実行
