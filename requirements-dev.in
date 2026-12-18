@@ -1,0 +1,29 @@
+# 本番用と共通のパッケージを、本番と同じバージョンに揃える。
+# -rと違って本番用のパッケージは出力に入らないので、インストールでは本番用と開発用の両方を指定する
+-c requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-django>=4.5.0
+pytest-cov>=4.0.0
+pytest-xdist>=3.0.0
+factory-boy>=3.3.0
+selenium>=4.15.0
+webdriver-manager>=4.0.0
+coverage>=7.3.0
+
+# Linting and formatting
+flake8>=6.0.0
+black>=23.0.0
+isort>=5.12.0
+
+# Security
+bandit>=1.7.5
+pip-audit>=2.7.0
+
+# Documentation
+sphinx>=7.0.0
+sphinx-rtd-theme>=1.3.0
+
+# Dependency management
+pip-tools
