@@ -21,9 +21,7 @@ jobs:
       - run: flake8 shift/ shift_table/
       - run: black --check shift/ shift_table/
       - run: isort --check-only shift/ shift_table/
-      # テストのダミーパスワードや、開発用設定に直書きしたSECRET_KEYがLOWで出るため、MEDIUM以上で判定する
-      # TODO: SECRET_KEYを環境変数から読むようにしたら、LOWも対象にするか見直す
-      - run: bandit -r shift/ shift_table/ -ll
+      - run: bandit -c .bandit.yml -r shift/ shift_table/
       - run: pip-audit -r requirements.txt -r requirements-dev.txt
 
   test:
