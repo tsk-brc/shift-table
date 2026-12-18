@@ -99,7 +99,7 @@ docker-compose exec web python manage.py createsuperuser
 |---|---|---|
 | `DJANGO_DEBUG` | `1`か`true`でDEBUGを有効にする。本番では設定しない | DEBUGは無効 |
 | `DJANGO_SECRET_KEY` | セッションやパスワードリセットのトークンの署名に使う鍵。DEBUGが無効のときは必須 | DEBUGが有効なら起動のたびに作る。無効なら起動しない |
-| `DJANGO_ALLOWED_HOSTS` | 受け付けるホスト名をカンマ区切りで書く（例: `shift.example.com,www.shift.example.com`）。DEBUGが無効のときは必須 | DEBUGが有効なら`localhost`・`127.0.0.1`・`[::1]`だけ受け付ける |
+| `DJANGO_ALLOWED_HOSTS` | 受け付けるホスト名をカンマ区切りで書く（例: `shift.example.com,www.shift.example.com`）。DEBUGが無効のときは必須 | DEBUGが有効なら`localhost`・`127.0.0.1`・`[::1]`だけ受け付ける。無効ならすべてのリクエストを400で拒否する |
 | `DJANGO_DB_NAME`・`DJANGO_DB_USER`・`DJANGO_DB_PASSWORD`・`DJANGO_DB_HOST` | PostgreSQLの接続先 | `shift_db`・`shift_user`・`shift_pass`・`db` |
 
 `DJANGO_SECRET_KEY`は、環境ごとに次のコマンドで作り、リポジトリには書かないでください。開発環境でも設定しておくと、開発サーバーが再起動するたびにログインが切れるのを避けられます。
