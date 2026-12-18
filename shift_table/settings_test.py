@@ -2,6 +2,11 @@
 Test settings for shift_table project.
 """
 
+import os
+
+# 鍵が無いと本番用の設定を読み込んだ時点で止まるため、importより先に入れる
+os.environ.setdefault("DJANGO_SECRET_KEY", "test-secret-key-for-testing-only")
+
 from .settings import *
 
 # Use in-memory SQLite database for testing
@@ -28,9 +33,6 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": True,
 }
-
-# Test secret key
-SECRET_KEY = "test-secret-key-for-testing-only"
 
 # Disable CSRF for testing
 MIDDLEWARE = [m for m in MIDDLEWARE if "csrf" not in m.lower()]

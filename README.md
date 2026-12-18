@@ -54,6 +54,7 @@ pip install -r requirements-dev.txt
 
 3. 環境変数を設定
 ```bash
+export DJANGO_DEBUG=1
 export DJANGO_DB_NAME=shift_db
 export DJANGO_DB_USER=shift_user
 export DJANGO_DB_PASSWORD=shift_pass
@@ -90,6 +91,21 @@ docker-compose exec web python manage.py migrate
 3. スーパーユーザーを作成
 ```bash
 docker-compose exec web python manage.py createsuperuser
+```
+
+### 環境変数
+
+| 環境変数 | 説明 | 未設定のとき |
+|---|---|---|
+| `DJANGO_DEBUG` | `1`か`true`でDEBUGを有効にする。本番では設定しない | DEBUGは無効 |
+| `DJANGO_SECRET_KEY` | セッションやパスワードリセットのトークンの署名に使う鍵。DEBUGが無効のときは必須 | DEBUGが有効なら起動のたびに作る。無効なら起動しない |
+| `DJANGO_ALLOWED_HOSTS` | 受け付けるホスト名をカンマ区切りで書く（例: `shift.example.com,www.shift.example.com`）。DEBUGが無効のときは必須 | DEBUGが有効なら`localhost`・`127.0.0.1`・`[::1]`だけ受け付ける |
+| `DJANGO_DB_NAME`・`DJANGO_DB_USER`・`DJANGO_DB_PASSWORD`・`DJANGO_DB_HOST` | PostgreSQLの接続先 | `shift_db`・`shift_user`・`shift_pass`・`db` |
+
+`DJANGO_SECRET_KEY`は、環境ごとに次のコマンドで作り、リポジトリには書かないでください。開発環境でも設定しておくと、開発サーバーが再起動するたびにログインが切れるのを避けられます。
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
 ## 依存パッケージ

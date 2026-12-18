@@ -36,7 +36,7 @@ format: ## Format code
 	$(EXEC_CMD) isort shift/ shift_table/
 
 security: ## Run security checks
-	$(EXEC_CMD) bandit -r shift/ shift_table/ -ll
+	$(EXEC_CMD) bandit -c .bandit.yml -r shift/ shift_table/
 	$(EXEC_CMD) pip-audit -r requirements.txt -r requirements-dev.txt
 
 clean: ## Clean up generated files

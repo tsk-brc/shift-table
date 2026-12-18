@@ -20,6 +20,7 @@ services:
     depends_on:
       - db
     environment:
+      - DJANGO_DEBUG=1
       - DJANGO_DB_HOST=db
       - DJANGO_DB_NAME=shift_db
       - DJANGO_DB_USER=shift_user

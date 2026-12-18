@@ -1,0 +1,6 @@
+# テスト用のコードは本番では動かないので対象にしない。
+# ダミーのパスワードや鍵（B105・B106）と、テストデータを作るrandom（B311）が指摘されるため
+exclude_dirs:
+  - shift/test_files
+  - shift/factories.py
+  - shift_table/settings_test.py
