@@ -138,16 +138,23 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Email settings
-EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"  # 開発用（コンソール出力）
-)
-# 本番環境では以下のように設定してください：
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'smtp.gmail.com'  # または他のSMTPサーバー
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# EMAIL_HOST_USER = 'your-email@gmail.com'
-# EMAIL_HOST_PASSWORD = 'your-app-password'
+# MAILERSがあるときにEMAIL_BACKENDやEMAIL_HOSTなどを書くと、起動時にImproperlyConfiguredになる
+MAILERS = {
+    # 開発用。メールを送らずにコンソールへ出力する
+    "default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"},
+}
+# 本番環境では、defaultを次のようにSMTPに置き換える（portはuse_tlsがTrueなら587になる）
+# MAILERS = {
+#     "default": {
+#         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+#         "OPTIONS": {
+#             "host": "smtp.gmail.com",  # または他のSMTPサーバー
+#             "use_tls": True,
+#             "username": os.environ["DJANGO_EMAIL_USERNAME"],
+#             "password": os.environ["DJANGO_EMAIL_PASSWORD"],
+#         },
+#     },
+# }
 
 # Password reset settings
 PASSWORD_RESET_TIMEOUT = 86400  # 24時間（秒）

@@ -25,7 +25,7 @@ class UserFactory(factory.django.DjangoModelFactory):
 
     username = factory.Sequence(lambda n: f"user{n}")
     email = factory.LazyAttribute(lambda obj: f"{obj.username}@example.com")
-    password = factory.PostGenerationMethodCall("set_password", "password123")
+    password = factory.django.Password("password123")
     is_staff = True
     is_superuser = True
 
@@ -40,6 +40,9 @@ class RoleFactory(factory.django.DjangoModelFactory):
 class EmployeeFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = Employee
+        # roles.add()はその場でDBに書くので、あとで保存し直さない。
+        # フックで通常のフィールドを変えるときは、フックの中でsave()する
+        skip_postgeneration_save = True
 
     name = factory.Sequence(lambda n: f"従業員{n}")
 
